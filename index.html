@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>NEON GRID // 3D TETRIS VERSUS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="gl"></canvas>
+  <div id="scanlines"></div>
+
+  <!-- In-game HUD -->
+  <div id="hud" class="hidden">
+    <div id="playerPanel" class="panel side-left">
+      <div class="tag cyan">YOU</div>
+      <div class="label">HOLD <span class="dim">[C]</span></div>
+      <canvas id="holdCanvas" width="96" height="96"></canvas>
+      <div class="label">SCORE</div><div id="pScore" class="value">0</div>
+      <div class="label">PLANES</div><div id="pLines" class="value">0</div>
+      <div class="label">LEVEL</div><div id="pLevel" class="value">1</div>
+      <div class="label warn">INCOMING</div><div id="pIncoming" class="pips"></div>
+    </div>
+
+    <div id="queuePanel" class="panel">
+      <div class="label">NEXT</div>
+      <canvas id="queueCanvas" width="96" height="300"></canvas>
+    </div>
+
+    <div id="centerHud">
+      <div id="matchTime">0:00</div>
+      <div id="vsLabel">VS</div>
+      <div id="aiName" class="magenta">AGENT</div>
+    </div>
+
+    <div id="cpuPanel" class="panel side-right">
+      <div class="tag magenta" id="cpuTag">CPU</div>
+      <div class="label">SCORE</div><div id="cScore" class="value">0</div>
+      <div class="label">PLANES</div><div id="cLines" class="value">0</div>
+      <div class="label">LEVEL</div><div id="cLevel" class="value">1</div>
+      <div class="label warn">INCOMING</div><div id="cIncoming" class="pips"></div>
+    </div>
+  </div>
+
+  <!-- Title / level select -->
+  <div id="menu" class="overlay">
+    <div class="menu-inner">
+      <h1 class="title">NEON<span class="thin">GRID</span></h1>
+      <div class="subtitle">3D TETRIS // VERSUS PROTOCOL</div>
+      <div class="prompt">対戦相手を選択してください</div>
+      <div id="levels">
+        <button class="levelBtn" data-level="easy">
+          <span class="lvName" style="--c:#00ff9d">ROOKIE</span>
+          <span class="lvDesc">訓練用ドローン。動きが遅くミスも多い。</span>
+        </button>
+        <button class="levelBtn" data-level="normal">
+          <span class="lvName" style="--c:#00f0ff">AGENT</span>
+          <span class="lvDesc">標準戦闘AI。堅実に積み、確実に攻撃する。</span>
+        </button>
+        <button class="levelBtn" data-level="hard">
+          <span class="lvName" style="--c:#ff9500">ELITE</span>
+          <span class="lvDesc">高速演算ユニット。HOLDを駆使し隙がない。</span>
+        </button>
+        <button class="levelBtn" data-level="master">
+          <span class="lvName" style="--c:#ff2d55">OVERMIND</span>
+          <span class="lvDesc">最終防衛AI。ほぼ最適手を瞬時に実行する。</span>
+        </button>
+      </div>
+      <div class="controls">
+        <div class="ctl"><b>← → ↑ ↓</b> 水平移動</div>
+        <div class="ctl"><b>Q / E</b> 水平回転</div>
+        <div class="ctl"><b>W / S</b> 縦回転（前後）</div>
+        <div class="ctl"><b>A / D</b> 縦回転（左右）</div>
+        <div class="ctl"><b>SPACE</b> ハードドロップ</div>
+        <div class="ctl"><b>X</b> ソフトドロップ</div>
+        <div class="ctl"><b>C / SHIFT</b> ホールド</div>
+        <div class="ctl"><b>P</b> ポーズ</div>
+        <div class="ctl"><b>M</b> ミュート</div>
+        <div class="ctl"><b>ドラッグ</b> 視点回転</div>
+        <div class="ctl"><b>ホイール</b> ズーム</div>
+        <div class="ctl"><b>ダブルクリック</b> 視点リセット</div>
+      </div>
+      <div class="prompt" style="margin-top:18px">水平1層（5×5）をすべて埋めると消去。相手に「おじゃまプレーン」を送り込め。</div>
+    </div>
+  </div>
+
+  <!-- Pause -->
+  <div id="pauseOverlay" class="overlay hidden">
+    <div class="menu-inner">
+      <div class="big cyan-glow">PAUSED</div>
+      <div class="prompt">P キーで再開</div>
+    </div>
+  </div>
+
+  <!-- Result -->
+  <div id="gameover" class="overlay hidden">
+    <div class="menu-inner">
+      <div id="resultTitle" class="big"></div>
+      <div id="resultStats" class="stats"></div>
+      <div class="btnRow">
+        <button id="rematchBtn" class="uiBtn">REMATCH</button>
+        <button id="menuBtn" class="uiBtn">SELECT LEVEL</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
